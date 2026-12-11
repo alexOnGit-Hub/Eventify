@@ -16,13 +16,13 @@ Make sure you have installed:
 Download the project from GitHub or clone it using:
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/alexOnGit-Hub/Eventify/tree/master
 ```
 
 Navigate into the project folder:
 
 ```bash
-cd YOUR_PROJECT_NAME
+cd Eventify
 ```
 
 ### 3. Install Dependencies
