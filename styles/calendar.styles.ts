@@ -60,7 +60,7 @@ export const styles = StyleSheet.create({
     justifyContent: "center",
   },
   dayCircleToday: { borderWidth: 2, borderColor: "#050505" },
-  dayCircleSelected: { backgroundColor: "#050505" },
+  dayCircleSelected: { backgroundColor: "#050505", borderRadius: 19 },
   dayText: { color: BLACK, fontSize: 14, fontWeight: "500" },
   dayTextBold: { fontWeight: "800" },
   dayTextSelected: { color: "#fff" },
