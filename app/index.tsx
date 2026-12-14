@@ -1,3 +1,4 @@
+import { router } from "expo-router";
 import {
   BookOpen,
   CalendarDays,
@@ -19,12 +20,12 @@ import {
   SafeAreaView,
   ScrollView,
   StatusBar,
-  StyleSheet,
   Text,
   TextInput,
   View,
   useWindowDimensions,
 } from "react-native";
+import { styles } from "../styles/home.styles";
 import { mapEvent, type EventItem, type RawEvent } from "../utils/mapEvent";
 import { supabase } from "../utils/supabase";
 
@@ -54,8 +55,6 @@ export default function HomeScreen() {
         .select()
         .order("event_date");
 
-      console.log("data:", data?.length, "error:", error);
-
       if (error) {
         console.error("Error fetching events:", error.message);
       } else if (data) {
@@ -80,6 +79,10 @@ export default function HomeScreen() {
       return matchesQuery && matchesCategory;
     });
   }, [events, query, activeCategory]);
+
+  const openEvent = (id: string) => {
+    router.push({ pathname: "/event/[id]", params: { id } });
+  };
 
   const recommended = events.slice(0, 4);
   const horizontalCardWidth = Math.min(184, Math.max(155, width * 0.47));
@@ -117,10 +120,7 @@ export default function HomeScreen() {
               <Pressable
                 key={event.id}
                 style={[styles.recommendedCard, { width: horizontalCardWidth }]}
-                onPress={() => {
-                  setQuery(event.title);
-                  setActiveCategory("Vse");
-                }}
+                onPress={() => openEvent(event.id)}
               >
                 <Image
                   source={{ uri: event.image }}
@@ -185,7 +185,7 @@ export default function HomeScreen() {
                 <Pressable
                   key={event.id}
                   style={styles.eventRow}
-                  onPress={() => setQuery(event.title)}
+                  onPress={() => openEvent(event.id)}
                 >
                   <Image
                     source={{ uri: event.image }}
@@ -289,146 +289,3 @@ function NavButton({
     </Pressable>
   );
 }
-
-const styles = StyleSheet.create({
-  safeArea: { flex: 1, backgroundColor: "#fff" },
-  screen: { flex: 1, backgroundColor: "#fff" },
-  scrollContent: { paddingTop: 12, paddingBottom: 104 },
-  brand: {
-    alignSelf: "center",
-    marginBottom: 16,
-    color: "#111",
-    fontSize: 43,
-    fontWeight: "900",
-    letterSpacing: 1.2,
-  },
-  searchWrap: {
-    height: 54,
-    marginHorizontal: 22,
-    borderWidth: 2,
-    borderColor: "#050505",
-    borderRadius: 30,
-    paddingHorizontal: 15,
-    flexDirection: "row",
-    alignItems: "center",
-  },
-  searchInput: {
-    flex: 1,
-    marginLeft: 12,
-    color: "#111",
-    fontSize: 19,
-    textAlign: "center",
-    paddingVertical: 0,
-  },
-  sectionTitle: {
-    color: "#080808",
-    fontSize: 22,
-    fontWeight: "800",
-    letterSpacing: -0.35,
-  },
-  recommendedList: { paddingHorizontal: 22, paddingTop: 16, paddingBottom: 8 },
-  recommendedCard: { marginRight: 14 },
-  recommendedImage: {
-    width: "100%",
-    height: 145,
-    borderRadius: 25,
-    backgroundColor: "#eee",
-  },
-  recommendedTitle: {
-    marginTop: 8,
-    color: "#080808",
-    fontSize: 15,
-    fontWeight: "800",
-  },
-  cardMeta: { color: "#171717", fontSize: 14, marginTop: 1 },
-  categoryHeading: {
-    marginTop: 12,
-    paddingHorizontal: 22,
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
-  },
-  clearCategory: {
-    color: "#555",
-    fontSize: 12,
-    textDecorationLine: "underline",
-  },
-  categoryList: {
-    paddingHorizontal: 22,
-    paddingTop: 14,
-    paddingBottom: 8,
-    gap: 10,
-  },
-  categoryButton: {
-    width: 58,
-    height: 58,
-    borderRadius: 32,
-    borderWidth: 2,
-    borderColor: "#050505",
-    alignItems: "center",
-    justifyContent: "center",
-    backgroundColor: "#fff",
-  },
-  categoryButtonSelected: { backgroundColor: "#050505" },
-  upcomingHeader: {
-    marginTop: 18,
-    paddingHorizontal: 22,
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
-  },
-  resultsCount: { color: "#777", fontSize: 13 },
-  eventList: { paddingHorizontal: 22, paddingTop: 14, gap: 15 },
-  eventRow: { minHeight: 82, flexDirection: "row", alignItems: "center" },
-  eventImage: {
-    width: 120,
-    height: 76,
-    borderRadius: 15,
-    backgroundColor: "#eee",
-  },
-  eventDetails: { flex: 1, marginLeft: 15, gap: 5 },
-  eventTitle: { color: "#111", fontSize: 16, fontWeight: "600" },
-  metaRow: { flexDirection: "row", alignItems: "center", gap: 7 },
-  eventMeta: { color: "#3d3d3d", fontSize: 13 },
-  emptyState: {
-    paddingHorizontal: 22,
-    paddingVertical: 35,
-    alignItems: "center",
-  },
-  emptyTitle: { fontSize: 17, fontWeight: "700", color: "#111" },
-  emptyText: { marginTop: 7, color: "#666", textAlign: "center" },
-  resetText: {
-    marginTop: 14,
-    color: "#111",
-    fontWeight: "700",
-    textDecorationLine: "underline",
-  },
-  bottomBar: {
-    position: "absolute",
-    bottom: 12,
-    left: 20,
-    right: 20,
-    height: 70,
-    borderRadius: 40,
-    borderWidth: 2.5,
-    borderColor: "#050505",
-    backgroundColor: "#fff",
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-around",
-    paddingHorizontal: 7,
-    shadowColor: "#000",
-    shadowOpacity: 0.08,
-    shadowRadius: 8,
-    shadowOffset: { width: 0, height: 2 },
-    elevation: 5,
-  },
-  navButton: {
-    width: 66,
-    height: 54,
-    borderRadius: 30,
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  navButtonSelected: { backgroundColor: "#050505" },
-});
