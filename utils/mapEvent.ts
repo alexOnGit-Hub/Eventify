@@ -1,3 +1,4 @@
+
 export type EventItem = {
   id: string;
   title: string;
@@ -33,6 +34,7 @@ export type RawEvent = {
 };
 
 const DAYS = ["Ned", "Pon", "Tor", "Sre", "Čet", "Pet", "Sob"];
+
 const MONTHS = [
   "Januar",
   "Februar",
@@ -58,19 +60,27 @@ function ljubljanaParts(iso: string) {
     minute: "2-digit",
     hour12: false,
   }).formatToParts(new Date(iso));
-  const get = (t: string) => Number(parts.find((p) => p.type === t)!.value);
+
+  const get = (t: string) =>
+    Number(parts.find((p) => p.type === t)!.value);
+
   const year = get("year");
   const month = get("month") - 1;
   const day = get("day");
   const hour = get("hour") % 24;
   const minute = get("minute");
-  const weekday = new Date(Date.UTC(year, month, day)).getUTCDay();
+
+  const weekday = new Date(
+    Date.UTC(year, month, day)
+  ).getUTCDay();
+
   return { year, month, day, hour, minute, weekday };
 }
 
 export function mapEvent(e: RawEvent): EventItem {
   const d = ljubljanaParts(e.event_date);
   const pad = (n: number) => String(n).padStart(2, "0");
+
   return {
     id: e.event_id,
     title: e.event_name.trim(),
