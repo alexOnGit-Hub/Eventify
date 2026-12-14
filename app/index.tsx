@@ -17,7 +17,6 @@ import React, { useEffect, useMemo, useState } from "react";
 import {
   Image,
   Pressable,
-  SafeAreaView,
   ScrollView,
   StatusBar,
   Text,
@@ -25,6 +24,7 @@ import {
   View,
   useWindowDimensions,
 } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 import { styles } from "../styles/home.styles";
 import { mapEvent, type EventItem, type RawEvent } from "../utils/mapEvent";
 import { supabase } from "../utils/supabase";
@@ -249,7 +249,7 @@ export default function HomeScreen() {
           <NavButton
             label="Profil"
             selected={activeTab === "profile"}
-            onPress={() => setActiveTab("profile")}
+            onPress={() => router.push("/profile")}
             Icon={UserRound}
           />
         </View>

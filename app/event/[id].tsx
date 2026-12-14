@@ -1,24 +1,24 @@
 import { router, useLocalSearchParams } from "expo-router";
 import {
-    ArrowLeft,
-    CalendarDays,
-    Clock,
-    MapPin,
-    Tag,
-    Ticket,
+  ArrowLeft,
+  CalendarDays,
+  Clock,
+  MapPin,
+  Tag,
+  Ticket,
 } from "lucide-react-native";
 import React, { useEffect, useState } from "react";
 import {
-    ActivityIndicator,
-    Image,
-    Linking,
-    Pressable,
-    SafeAreaView,
-    ScrollView,
-    StatusBar,
-    Text,
-    View,
+  ActivityIndicator,
+  Image,
+  Linking,
+  Pressable,
+  ScrollView,
+  StatusBar,
+  Text,
+  View,
 } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 import { styles } from "../../styles/eventDetail.styles";
 import { mapEvent, type RawEvent } from "../../utils/mapEvent";
 import { supabase } from "../../utils/supabase";
