@@ -6,12 +6,19 @@ export const styles = StyleSheet.create({
   scrollContent: { paddingTop: 12, paddingBottom: 104 },
   brand: {
     alignSelf: "center",
-    marginBottom: 16,
     color: "#111",
     fontSize: 43,
     fontWeight: "900",
     letterSpacing: 1.2,
   },
+
+  brandRow: {
+    marginBottom: 16,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  menuSlot: { position: "absolute", right: 22 },
+
   searchWrap: {
     height: 54,
     marginHorizontal: 22,
